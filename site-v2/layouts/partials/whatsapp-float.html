@@ -1,0 +1,5 @@
+{{- $text := .Params.whatsappText | default "Hi, I'd like to enquire about your services" -}}
+{{- $wa := printf "https://wa.me/%s?text=%s" site.Params.whatsappNumber (replace ($text | urlquery) "+" "%20") -}}
+<a class="bb-wa-float" href="{{ $wa | safeURL }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+  <span class="fab fa-whatsapp" aria-hidden="true"></span>
+</a>

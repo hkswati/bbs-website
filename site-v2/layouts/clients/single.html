@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{ partial "page-title.html" (dict "page" . "pill" "500+ Entities" "title" "Our Clients" "tagline" "Businesses from over 40 countries have trusted Beyond Borders to establish and grow their presence across the Middle East.") }}
+
+<section class="section">
+  <div class="container">
+    <div class="bb-clients-grid">
+      {{ range hugo.Data.clients.logos }}
+      <div class="bb-client-logo">
+        <img src="/images/clients/{{ . }}" alt="Client logo" loading="lazy">
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ partial "cta.html" (dict "title" "Ready to join them?" "secondary" (dict "label" "Our Services" "link" "/services/")) }}
+{{ end }}

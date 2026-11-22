@@ -1,0 +1,8 @@
+{{/* Bundle the JS plugins listed in hugo.toml plus our own script into one fingerprinted file. */}}
+{{ $scripts := slice }}
+{{ range site.Params.plugins.js }}
+  {{ $scripts = $scripts | append (resources.Get .link) }}
+{{ end }}
+{{ $scripts = $scripts | append (resources.Get "js/script.js") }}
+{{ $bundle := $scripts | resources.Concat "js/bundle.js" | minify | fingerprint "sha512" }}
+<script src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" defer></script>

@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ partial "page-title.html" (dict "page" . "pill" "What We Offer" "title" "Our Services" "tagline" "Nine specialised services to help you establish, staff, and grow your business across Saudi Arabia and the GCC.") }}
+
+<section class="about section">
+  <div class="container">
+    <div class="row bb-about-row">
+      <div class="col-md-6">
+        <span class="bb-eyebrow">One Partner</span>
+        <h2>From your first conversation to ongoing compliance.</h2>
+        <p>Establishing a legal entity in Saudi Arabia or across the GCC is the foundation of any successful market entry. We guide foreign and local companies through business setup step by step — then stay on as your PRO partner, with a dedicated account manager for every government touchpoint.</p>
+        <p>Not sure where to start? Most clients begin with <a href="/services/entity-setup/">Entity Setup</a> or <a href="/services/government-relations/">Government Relations</a>.</p>
+      </div>
+      <div class="col-md-6">
+        <div class="bb-about-img">
+          <img class="img-responsive" src="/images/services-signing.jpg" alt="Close-up of a hand signing a document" width="1150" height="1030" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service bb-services bg-gray">
+  <div class="container">
+    <div class="section-title">
+      <span class="bb-eyebrow">All Services</span>
+      <h2>Everything under one roof</h2>
+    </div>
+    {{ partial "service-grid.html" . }}
+  </div>
+</section>
+
+{{ partial "cta.html" (dict "title" "Not sure which service you need?" "text" "Our team will assess your situation and recommend the right combination of services." "primary" (dict "label" "Talk to Us" "link" "/contact/")) }}
+{{ end }}

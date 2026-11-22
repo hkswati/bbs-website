@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ partial "page-title.html" (dict "page" . "pill" "404" "title" "Page not found" "tagline" "The page you're looking for has moved or doesn't exist.") }}
+
+<section class="section">
+  <div class="container text-center">
+    <p>Try one of these instead:</p>
+    <p class="bb-404-links">
+      <a class="btn btn-main" href="/">Home</a>
+      <a class="btn btn-main" href="/services/">Our Services</a>
+      <a class="btn btn-main" href="/contact/">Contact Us</a>
+    </p>
+  </div>
+</section>
+{{ end }}

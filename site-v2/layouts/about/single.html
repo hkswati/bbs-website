@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{ partial "page-title.html" (dict "page" . "pill" "Company") }}
+
+<section class="section bb-about-page">
+  <div class="container">
+    <div class="row bb-about-row">
+      <div class="col-md-5">
+        <div class="bb-about-img">
+          <img class="img-responsive" src="/images/about-documents.jpg" alt="Two colleagues reviewing documents together" width="1600" height="1067" loading="lazy">
+        </div>
+      </div>
+      <div class="col-md-7">
+        <article class="bb-prose">
+          {{ .Content }}
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bb-stats">
+  <div class="container">
+    <div class="bb-stats-grid">
+      <a href="/clients/" class="bb-stat bb-stat--link">
+        <span class="bb-stat-num"><span data-count="500">500</span>+</span>
+        <span class="bb-stat-label">Entities Established</span>
+      </a>
+      <div class="bb-stat">
+        <span class="bb-stat-num"><span data-count="10">10</span>+</span>
+        <span class="bb-stat-label">Years in the Region</span>
+      </div>
+      <div class="bb-stat">
+        <span class="bb-stat-num"><span data-count="40">40</span>+</span>
+        <span class="bb-stat-label">Nationalities Served</span>
+      </div>
+      <div class="bb-stat">
+        <span class="bb-stat-num"><span data-count="30">30</span></span>
+        <span class="bb-stat-label">Day Average Setup</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ partial "cta.html" (dict "title" "We're growing our team." "text" "If you are passionate about the Middle East and want to help ambitious businesses succeed, we'd love to hear from you." "primary" (dict "label" "Get in Touch" "link" "/contact/")) }}
+{{ end }}

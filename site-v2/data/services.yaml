@@ -1,0 +1,62 @@
+- name: Entity Setup
+  slug: entity-setup
+  fa: "fas fa-building"
+  icon: "🏢"
+  tagline: Market entry advisory across the GCC
+  summary: Structure and ownership advice and regulatory guidance for setting up in Saudi Arabia and across the GCC — one partner from the first conversation to ongoing compliance.
+
+- name: Business Process Outsourcing
+  slug: bpo
+  fa: "fas fa-cogs"
+  icon: "⚙️"
+  tagline: Delegate operations and focus on growth
+  summary: Outsource non-core business functions — accounting, payroll, admin, and more — to our expert teams so you can concentrate on what matters.
+
+- name: Government Relations
+  slug: government-relations
+  fa: "fas fa-landmark"
+  icon: "🏛️"
+  tagline: Navigate regulations with confidence
+  summary: Ongoing PRO support with a dedicated account manager for your company's government touchpoints — workforce, Qiwa and Muqeem, and compliance.
+
+- name: Professional Employer Outsourcing (PEO)
+  slug: peo
+  fa: "fas fa-user-tie"
+  icon: "👥"
+  tagline: Employ talent in the Middle East without a local entity
+  summary: Use our PEO service to hire employees in the region under our legal umbrella — fully compliant, fast, and without the overhead of setting up a new entity.
+
+- name: Global Mobility & Relocation
+  slug: global-mobility
+  fa: "fas fa-plane-departure"
+  icon: "✈️"
+  tagline: Seamless employee transfers, end to end
+  summary: From Qiwa & Muqeem support to housing, we coordinate the entire relocation journey for employees moving into or out of the Middle East.
+
+- name: Expatriate Workforce Support
+  slug: corporate-immigration
+  fa: "fas fa-passport"
+  icon: "📋"
+  tagline: Qiwa & Muqeem support and workforce compliance
+  summary: Workforce compliance support for your expatriate team — Qiwa and Muqeem support, guidance on Saudisation requirements, and deadline tracking so nothing is missed.
+
+- name: Event Management
+  slug: event-management
+  fa: "fas fa-calendar-check"
+  icon: "🎯"
+  tagline: Corporate events that make an impression
+  summary: Planning, logistics, and execution of corporate events, conferences, and roadshows across the Kingdom and the wider GCC.
+
+- name: Contracting
+  slug: contracting
+  fa: "fas fa-file-signature"
+  icon: "📝"
+  tagline: Employment agreements built to local law
+  summary: We draft, review, and manage employment and service contracts that are fully compliant with Saudi Labour Law and tailored to your business needs.
+
+- name: Car Rental & Transportation
+  slug: car-rental
+  fa: "fas fa-car"
+  icon: "🚗"
+  tagline: Fleet solutions for businesses of any size
+  summary: Short and long-term vehicle rental, chauffeur services, and fleet management for corporate accounts operating across the region.

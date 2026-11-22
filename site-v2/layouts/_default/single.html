@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{ partial "page-title.html" (dict "page" . "pill" (.Params.pill | default "")) }}
+
+<section class="section">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8 col-md-offset-2">
+        <article class="bb-prose">
+          {{ .Content }}
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ partial "cta.html" (dict "title" "Ready to get started?" "text" "Speak to our team and find out how we can help you establish your business in the Middle East." "primary" (dict "label" "Contact Us" "link" "/contact/")) }}
+{{ end }}

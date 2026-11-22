@@ -1,0 +1,57 @@
+{{- $title := cond .IsHome site.Title (printf "%s · Beyond Borders" (.Params.seoTitle | default .Title)) -}}
+{{- $desc := .Description | default site.Params.description -}}
+{{- $image := .Params.image | default site.Params.image -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:site_name" content="Beyond Borders">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $image | absURL }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $image | absURL }}">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="/images/logo.png">
+<link rel="apple-touch-icon" href="/images/logo.png">
+<meta name="theme-color" content="#1C1B2E">
+
+<!-- Fonts: Outfit (headings) + Inter (body), same families as the current site -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+{{ if .IsHome }}
+<!-- Structured data: local business -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Beyond Borders",
+  "url": "{{ site.BaseURL }}",
+  "logo": "{{ "images/logo.png" | absURL }}",
+  "image": "{{ site.Params.image | absURL }}",
+  "description": {{ site.Params.description }},
+  "telephone": "{{ site.Params.phone }}",
+  "email": "{{ site.Params.contactEmail }}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "20, 3rd Floor, Salah ud Din Ayubi Road, King Abdul Aziz District",
+    "addressLocality": "Riyadh",
+    "addressCountry": "SA"
+  },
+  "areaServed": ["SA", "AE", "QA", "KW", "BH", "OM"]
+}
+</script>
+{{ end }}
+{{ with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">
+{{ end }}

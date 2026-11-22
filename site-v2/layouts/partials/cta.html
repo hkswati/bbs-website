@@ -1,0 +1,17 @@
+{{/* Call-to-action band. dict: title, text, primary (dict label link), secondary (dict label link) */}}
+<section class="call-to-action bb-cta overly" style="background-image: url('{{ site.Params.ctaImage | relURL }}');">
+  <div class="container">
+    <div class="block">
+      <h2>{{ .title | default "Ready to establish your presence in the Middle East?" }}</h2>
+      <p>{{ .text | default "Talk to our team today — we'll map out the fastest, safest path for your business." }}</p>
+      <div class="bb-cta-buttons">
+        {{ with .primary | default (dict "label" "Get Started" "link" "/contact/") }}
+        <a class="btn btn-main" href="{{ .link }}">{{ .label }}</a>
+        {{ end }}
+        {{ with .secondary }}
+        <a class="btn btn-main btn-solid-border" href="{{ .link }}">{{ .label }}</a>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>

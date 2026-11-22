@@ -1,0 +1,49 @@
+{{ $current := . }}
+<header class="navigation sticky-top">
+  <div class="container">
+    <nav class="navbar">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navigation" aria-expanded="false" aria-label="Toggle menu">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand bb-brand" href="/">
+          <img src="/images/logo.png" alt="" width="44" height="44">
+          <span>Beyond Borders</span>
+        </a>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navigation">
+        <ul class="nav navbar-nav navbar-right">
+          {{ range site.Menus.main }}
+            {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (and (eq .Identifier "services") (eq $current.Section "services")) }}
+            {{ if eq .Identifier "services" }}
+            <li class="dropdown{{ if $active }} current{{ end }}">
+              <a href="{{ .URL }}" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                {{ .Name }} <span class="fas fa-angle-down" aria-hidden="true"></span>
+              </a>
+              <ul class="dropdown-menu bb-dropdown">
+                {{ range hugo.Data.services }}
+                <li>
+                  <a href="/services/{{ .slug }}/">
+                    <strong>{{ .name }}</strong>
+                    <small>{{ .tagline }}</small>
+                  </a>
+                </li>
+                {{ end }}
+                <li class="bb-dropdown-all"><a href="/services/">All services &rarr;</a></li>
+              </ul>
+            </li>
+            {{ else }}
+            <li class="{{ if $active }}current{{ end }}">
+              <a href="{{ .URL }}">{{ .Name }}</a>
+            </li>
+            {{ end }}
+          {{ end }}
+          <li class="bb-nav-cta"><a href="/contact/" class="btn btn-main">Get Started</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>

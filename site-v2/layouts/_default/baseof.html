@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{ partial "consent.html" . }}
+  {{ partial "gtm-head.html" . }}
+  {{ partial "head.html" . }}
+  {{ partial "style.html" . }}
+</head>
+<body class="{{ if .IsHome }}is-home{{ end }}">
+  {{ partial "gtm-body.html" . }}
+  {{ partial "header.html" . }}
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ partial "whatsapp-float.html" . }}
+  <script src="/js/consent.js" defer></script>
+  {{ partial "script.html" . }}
+</body>
+</html>

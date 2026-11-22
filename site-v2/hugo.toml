@@ -1,0 +1,99 @@
+baseURL = "https://beyondborders.com.sa/"
+locale = "en-us"
+title = "Beyond Borders | Business Consultancy"
+theme = "airspace"
+enableRobotsTXT = true
+summaryLength = 30
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  tagline = "Make your Middle East investment dream a reality."
+  description = "Beyond Borders is a private Riyadh-based consultancy helping businesses establish, grow, and thrive across the Middle East — market entry advisory, workforce compliance support, outsourcing, and more."
+  blogURL = "https://blog.beyondborders.com.sa"
+  techURL = "https://tech.beyondborders.com.sa"
+  contactEmail = "mohsin@beyondborders.com.sa"
+  # Calls stay on the consultant's number; WhatsApp goes to the customer number,
+  # where the lead bot answers (live 2026-10-10) and alerts 7541.
+  phone = "+966 55 583 7541"
+  whatsappNumber = "966551602611"
+  # Google Tag Manager container ID. Only rendered in production builds (not hugo server).
+  gtmID = "GTM-5S2DB5W5"
+  address = "20, 3rd Floor, Salah ud Din Ayubi Road King Abdul Aziz District, Riyadh KSA. RHAA7644"
+  # Default share image (Open Graph / Twitter)
+  image = "images/hero-riyadh.jpg"
+  # Default page-header background
+  headerImage = "images/header-glass.jpg"
+  ctaImage = "images/cta-riyadh-mosque.jpg"
+
+  # Airspace theme colour variables (compiled into the theme's SCSS).
+  # Beyond Borders palette: navy #2E2D42 / #1C1B2E, gold #C9A84C, cream #F7F5EF.
+  [params.variables]
+    color_primary = "#2E2D42"
+    color_secondary = "#C9A84C"
+    body_color = "#fff"
+    text_color = "#55546A"
+    text_dark = "#1C1B2E"
+    text_light = "#7b7b7b"
+    border_color = "#E2DCCB"
+    black = "#000000"
+    white = "#ffffff"
+    light = "#F7F5EF"
+    font_size = "16px"
+    font_scale = "1.25"
+    font_primary = "Inter:wght@400;500;600"
+    font_primary_type = "sans-serif"
+    font_secondary = "Outfit:wght@500;600;700"
+    font_secondary_type = "sans-serif"
+    font_icon = "Font Awesome 5 Free"
+
+  # Only the plugins the site actually uses (bootstrap for the navbar collapse
+  # and dropdown, Font Awesome for icons). Slick, Shuffle, Google Maps and the
+  # webfont loader from the theme are deliberately left out.
+  [[params.plugins.css]]
+    link = "plugins/bootstrap/bootstrap.min.css"
+  [[params.plugins.css]]
+    link = "plugins/font-awesome/fontawesome.min.css"
+  [[params.plugins.css]]
+    link = "plugins/font-awesome/solid.css"
+  [[params.plugins.css]]
+    link = "plugins/font-awesome/brands.css"
+  # assets/css/custom.css (our overrides) is appended last by partials/style.html.
+
+  [[params.plugins.js]]
+    link = "plugins/jquery/jquery.min.js"
+  [[params.plugins.js]]
+    link = "plugins/bootstrap/bootstrap.min.js"
+
+[menu]
+  [[menu.main]]
+    identifier = "services"
+    name = "Services"
+    url = "/services/"
+    weight = 1
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 2
+  [[menu.main]]
+    name = "Blog"
+    url = "https://blog.beyondborders.com.sa"
+    weight = 4
+  [[menu.main]]
+    name = "Tech"
+    url = "https://tech.beyondborders.com.sa"
+    weight = 5
+  [[menu.main]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 6
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[sitemap]
+  changeFreq = "monthly"
+
+[outputs]
+  home = ["HTML", "RSS"]

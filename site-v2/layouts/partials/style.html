@@ -1,0 +1,11 @@
+{{/* One cached, fingerprinted stylesheet instead of the theme's inline <style>
+     (inlining put ~270 KB of CSS into every page).
+     Order: plugin CSS from hugo.toml → theme SCSS (with our colour variables) → our overrides. */}}
+{{ $styles := slice }}
+{{ range site.Params.plugins.css }}
+  {{ $styles = $styles | append (resources.Get .link) }}
+{{ end }}
+{{ $styles = $styles | append (resources.Get "scss/style.scss" | resources.ExecuteAsTemplate "style.scss" . | toCSS) }}
+{{ $styles = $styles | append (resources.Get "css/custom.css") }}
+{{ $css := $styles | resources.Concat "css/style.css" | minify | fingerprint "sha512" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

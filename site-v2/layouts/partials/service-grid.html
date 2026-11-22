@@ -1,0 +1,12 @@
+<div class="row service-grid">
+  {{ range hugo.Data.services }}
+  <div class="col-sm-6 col-md-4">
+    <a class="service-item" href="/services/{{ .slug }}/">
+      <span class="{{ .fa }}" aria-hidden="true"></span>
+      <h4>{{ .name }}</h4>
+      <p>{{ .summary }}</p>
+      <span class="bb-more">Learn more &rarr;</span>
+    </a>
+  </div>
+  {{ end }}
+</div>

@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{ $extra := "" }}
+{{ if .Params.contactCta }}{{ $extra = partial "contact-cta.html" . }}{{ end }}
+{{ partial "page-title.html" (dict "page" . "pill" "Service" "extra" $extra) }}
+
+<section class="section bb-service-body">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8">
+        <article class="bb-prose">
+          {{ .Content }}
+          {{ if .Params.disclaimer }}<div class="bb-prose-disclaimer">{{ partial "disclaimer.html" . }}</div>{{ end }}
+        </article>
+      </div>
+      <div class="col-md-4">
+        <aside class="bb-sidebar">
+          <div class="bb-sidebar-box">
+            <h4>All Services</h4>
+            <ul>
+              {{ $slug := .File.ContentBaseName }}
+              {{ range hugo.Data.services }}
+              <li{{ if eq .slug $slug }} class="current"{{ end }}>
+                <a href="/services/{{ .slug }}/"><span class="{{ .fa }}" aria-hidden="true"></span>{{ .name }}</a>
+              </li>
+              {{ end }}
+            </ul>
+          </div>
+          <div class="bb-sidebar-box bb-sidebar-contact">
+            <h4>Talk to an advisor</h4>
+            <p>Tell us what you're planning and we'll give you a clear scope, timeline and fees.</p>
+            {{ partial "contact-cta.html" . }}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ partial "cta.html" (dict "title" (printf "Interested in %s?" .Title) "text" "Get in touch and we'll walk you through exactly how we can help." "primary" (dict "label" "Contact Us" "link" "/contact/")) }}
+{{ end }}

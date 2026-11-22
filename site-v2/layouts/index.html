@@ -1,0 +1,124 @@
+{{ define "main" }}
+
+<!-- Hero -->
+<section class="slider bb-hero overly" style="background-image: url('/images/hero-riyadh.jpg');">
+  <div class="container">
+    <div class="block">
+      <span class="bb-pill">Saudi Arabia · GCC · Beyond</span>
+      <h1>Make Your Middle East Investment Dream a Reality</h1>
+      <p>Beyond Borders guides businesses through every step of establishing and growing in the Middle East — from entity setup to ongoing compliance.</p>
+      <div class="bb-hero-buttons">
+        <a href="/services/" class="btn btn-main">Explore Services</a>
+        <a href="/contact/" class="btn btn-main btn-solid-border">Talk to Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats band -->
+<section class="bb-stats">
+  <div class="container">
+    <div class="bb-stats-grid">
+      <a href="/clients/" class="bb-stat bb-stat--link">
+        <span class="bb-stat-num"><span data-count="500">500</span>+</span>
+        <span class="bb-stat-label">Entities Established</span>
+      </a>
+      <div class="bb-stat">
+        <span class="bb-stat-num"><span data-count="10">10</span>+</span>
+        <span class="bb-stat-label">Years in the Region</span>
+      </div>
+      <div class="bb-stat">
+        <span class="bb-stat-num"><span data-count="40">40</span>+</span>
+        <span class="bb-stat-label">Nationalities Served</span>
+      </div>
+      <div class="bb-stat">
+        <span class="bb-stat-num"><span data-count="30">30</span></span>
+        <span class="bb-stat-label">Day Average Setup</span>
+      </div>
+      <div class="bb-stat">
+        <span class="bb-stat-num"><span data-count="{{ len hugo.Data.services }}">{{ len hugo.Data.services }}</span></span>
+        <span class="bb-stat-label">Specialised Services</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about section">
+  <div class="container">
+    <div class="row bb-about-row">
+      <div class="col-md-6">
+        <div class="bb-about-img">
+          <img class="img-responsive" src="/images/meeting-signing.jpg" alt="Business people signing an agreement at a meeting table" width="1200" height="1065" loading="lazy">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <span class="bb-eyebrow">Who We Are</span>
+        <h2>One partner from the first conversation to ongoing compliance.</h2>
+        <p>Beyond Borders is a private Riyadh-based consultancy. We exist to make the Middle East accessible to every ambitious business — setting up in a new market should not mean months of confusion, bureaucracy and costly mistakes.</p>
+        <p>Since our founding we have helped over 500 entities establish operations across Saudi Arabia and the GCC, from multinational corporations opening regional headquarters to entrepreneurs launching their first venture in the Kingdom.</p>
+        <a href="/about/" class="btn btn-main">About Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="service bb-services bg-gray">
+  <div class="container">
+    <div class="section-title">
+      <span class="bb-eyebrow">What We Do</span>
+      <h2>Everything you need to operate in the Middle East</h2>
+      <p>Nine specialised services under one roof — so your business is covered from day one.</p>
+    </div>
+    {{ partial "service-grid.html" . }}
+  </div>
+</section>
+
+<!-- Approach -->
+<section class="bb-approach overly" style="background-image: url('/images/header-glass.jpg');">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-5">
+        <span class="bb-eyebrow">Our Approach</span>
+        <h2>Tried and tested. Built for results.</h2>
+        <p>We have refined our processes across hundreds of engagements so nothing falls through the cracks.</p>
+        <ul class="bb-approach-list">
+          <li><strong>Local expertise, global perspective</strong>Deep knowledge of Saudi and GCC regulation combined with experience serving clients from 40+ countries.</li>
+          <li><strong>One point of contact</strong>A dedicated account manager coordinates everything across all services — no chasing multiple agencies.</li>
+          <li><strong>Full compliance, always</strong>We stay on top of regulatory changes so your business remains compliant as the market evolves.</li>
+        </ul>
+      </div>
+      <div class="col-md-6 col-md-offset-1">
+        <ol class="bb-steps">
+          <li><span class="bb-step-num">01</span><div><strong>Discovery call</strong>We learn about your business, target market, and goals to recommend the right structure and services.</div></li>
+          <li><span class="bb-step-num">02</span><div><strong>Tailored proposal</strong>You receive a clear scope, timeline, and fixed-fee proposal — no hidden costs.</div></li>
+          <li><span class="bb-step-num">03</span><div><strong>Execution</strong>Our team coordinates paperwork, government touchpoints, and logistics, keeping you updated at every step.</div></li>
+          <li><span class="bb-step-num">04</span><div><strong>Ongoing support</strong>We stay engaged post-setup for compliance management, regulatory updates, and any new requirements.</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Client logos -->
+<section class="bb-logos">
+  <div class="container bb-logos-header">
+    <span class="bb-eyebrow">Trusted by businesses worldwide</span>
+    <a href="/clients/">See all clients &rarr;</a>
+  </div>
+  <div class="bb-ticker" aria-label="Client logos">
+    <div class="bb-ticker-inner">
+      {{ range first 24 hugo.Data.clients.logos }}
+      <div class="bb-ticker-logo"><img src="/images/clients/{{ . }}" alt="Client logo" loading="lazy"></div>
+      {{ end }}
+      {{ range first 24 hugo.Data.clients.logos }}
+      <div class="bb-ticker-logo" aria-hidden="true"><img src="/images/clients/{{ . }}" alt="" loading="lazy"></div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ partial "cta.html" (dict "secondary" (dict "label" "Our Services" "link" "/services/")) }}
+
+{{ end }}

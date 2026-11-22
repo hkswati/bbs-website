@@ -1,0 +1,20 @@
+{{/* Page header band with photo background.
+     Accepts the page as context, or a dict: page, title, tagline, pill, image, extra (HTML). */}}
+{{ $p := . }}{{ $title := "" }}{{ $tagline := "" }}{{ $pill := "" }}{{ $image := "" }}{{ $extra := "" }}
+{{ if reflect.IsMap . }}
+  {{ $p = .page }}{{ $title = .title }}{{ $tagline = .tagline }}{{ $pill = .pill }}{{ $image = .image }}{{ $extra = .extra }}
+{{ end }}
+{{ $title = $title | default ($p.Params.headline | default $p.Title) }}
+{{ $tagline = $tagline | default $p.Params.tagline }}
+{{ $pill = $pill | default $p.Params.pill }}
+{{ $image = $image | default ($p.Params.bg_image | default site.Params.headerImage) }}
+<section class="page-title bb-page-title overly" style="background-image: url('{{ $image | relURL }}');">
+  <div class="container">
+    <div class="block">
+      {{ with $pill }}<span class="bb-pill">{{ . }}</span>{{ end }}
+      <h1>{{ $title }}</h1>
+      {{ with $tagline }}<p>{{ . }}</p>{{ end }}
+      {{ with $extra }}{{ . }}{{ end }}
+    </div>
+  </div>
+</section>
