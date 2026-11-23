@@ -24,6 +24,9 @@
 <link rel="apple-touch-icon" href="/images/logo.png">
 <meta name="theme-color" content="#1C1B2E">
 
+<!-- Load the header photo first: it is the largest thing above the fold (LCP) -->
+<link rel="preload" as="image" href="{{ cond .IsHome "/images/hero-riyadh.jpg" (.Params.bg_image | default site.Params.headerImage | relURL) }}" fetchpriority="high">
+
 <!-- Fonts: Outfit (headings) + Inter (body), same families as the current site -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
