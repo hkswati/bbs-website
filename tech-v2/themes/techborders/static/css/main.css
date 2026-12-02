@@ -1930,8 +1930,8 @@ a:hover > .text-link svg, .text-link:hover svg { transform: translateX(3px); }
 /* ══ Alternative colour theme: deep red ══════════════
    Enabled with params.colorTheme = "red" (class on <html>). */
 :root.theme-red {
-  --cyber:      #991B1B;
-  --cyber-dim:  #7F1D1D;
+  --cyber:      #B91C1C;
+  --cyber-dim:  #991B1B;
   --text:       #3A3335;
   --text-bright:#1C1113;
   --text-muted: #6B6064;
@@ -1940,12 +1940,12 @@ a:hover > .text-link svg, .text-link:hover svg { transform: translateX(3px); }
   --navy:       #1C1113;
   --navy-2:     #2A1A1D;
   --sky:        #F87171;
-  --accent-rgb:       153,27,27;
+  --accent-rgb:       185,28,28;
   --accent-light-rgb: 248,113,113;
   --ink-rgb:          28,17,19;
   --accent2:          #9A3412;
   --accent2-rgb:      154,52,18;
-  --cover-1:          #991B1B;
+  --cover-1:          #B91C1C;
   --cover-2:          #9A3412;
   --border:     rgba(28,17,19,0.09);
   --border-mid: rgba(28,17,19,0.16);
@@ -1964,7 +1964,7 @@ a:hover > .text-link svg, .text-link:hover svg { transform: translateX(3px); }
   --border-mid: rgba(255,255,255,0.18);
   --accent-rgb: 248,113,113;
 }
-.theme-red .hero-glow { background: radial-gradient(closest-side, rgba(153,27,27,0.10), transparent 70%); }
+.theme-red .hero-glow { background: radial-gradient(closest-side, rgba(185,28,28,0.10), transparent 70%); }
 
 /* ── Red theme: gold logo/icons and gold details against red ── */
 .theme-red .mega-icon,
