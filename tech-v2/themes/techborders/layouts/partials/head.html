@@ -8,4 +8,4 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-tech{{ if eq site.Params.colorTheme "red" }}-gold{{ end }}.png" />
 <link rel="apple-touch-icon" href="/images/apple-touch-icon-tech{{ if eq site.Params.colorTheme "red" }}-gold{{ end }}.png" />
 <link rel="stylesheet" href="/css/main.css" />
-{{ with .Site.GetPage "/blog" }}<link rel="alternate" type="application/rss+xml" title="Beyond Borders Technologies Blog" href="{{ with .OutputFormats.Get "rss" }}{{ .RelPermalink }}{{ end }}" />{{ end }}
+{{ with .Site.GetPage "/blog" }}<link rel="alternate" type="application/rss+xml" title="Beyond Borders Technologies Tech Blog" href="{{ with .OutputFormats.Get "rss" }}{{ .RelPermalink }}{{ end }}" />{{ end }}
