@@ -2054,3 +2054,13 @@ a:hover > .text-link svg, .text-link:hover svg { transform: translateX(3px); }
   border-color: var(--cyber); background: var(--cyber); color: #FFFFFF;
 }
 .theme-red .cta-band .section-label { color: var(--gold-dim); }
+
+/* ── Red theme: light announcement bar ── */
+.theme-red .announce-bar {
+  background: linear-gradient(135deg, #FDF5F3 0%, #F9EAE7 100%);
+  color: #3A3335;
+  border-bottom: 1px solid rgba(185,28,28,0.12);
+}
+.theme-red .announce-bar a { color: #1C1113; }
+.theme-red .announce-bar a:hover { color: var(--cyber); }
+.theme-red .announce-tag { background: var(--cyber); color: #FFFFFF; }
