@@ -1,0 +1,23 @@
+{{/* Blog card. Context: dict "page" <Page> "featured" bool */}}
+{{ $p := .page }}
+{{ $area := $p.Params.area | default "Advisory" }}
+{{ $icons := dict "Infrastructure" "server" "Cybersecurity" "shield-check" "Advisory" "lightbulb" }}
+<a href="{{ $p.RelPermalink }}" class="post-card{{ if .featured }} post-card--featured{{ end }}" data-area="{{ $area }}">
+  <div class="post-cover post-cover--{{ lower $area }}">
+    {{ with $p.Params.image }}
+    <img src="{{ . }}" alt="" loading="lazy" />
+    {{ else }}
+    <span class="post-cover-icon">{{ partial "icon.html" (dict "name" (index $icons $area | default "lightbulb") "size" (cond .featured 56 40)) }}</span>
+    {{ end }}
+  </div>
+  <div class="post-body">
+    <div class="post-meta">
+      <span class="post-area post-area--{{ lower $area }}">{{ $area }}</span>
+      <span>{{ $p.Date.Format "2 Jan 2006" }}</span>
+      <span>{{ $p.ReadingTime }} min read</span>
+    </div>
+    <h3 class="post-title">{{ $p.Title }}</h3>
+    <p class="post-summary">{{ with $p.Params.summary }}{{ . }}{{ else }}{{ $p.Summary | plainify | truncate 160 }}{{ end }}</p>
+    <span class="text-link">Read article <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a>

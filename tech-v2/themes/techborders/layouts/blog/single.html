@@ -1,0 +1,79 @@
+{{ define "main" }}
+{{ $area := .Params.area | default "Advisory" }}
+
+<article>
+  <header class="page-hero post-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <a href="/blog/" class="post-back">← All articles</a>
+        <div class="post-meta">
+          <span class="post-area post-area--{{ lower $area }}">{{ $area }}</span>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+          <span>{{ .ReadingTime }} min read</span>
+        </div>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.summary }}<p class="page-tagline">{{ . }}</p>{{ end }}
+        <div class="post-author">By {{ .Params.author | default "Beyond Borders Technologies" }}</div>
+      </div>
+    </div>
+  </header>
+
+  {{ with .Params.image }}
+  <div class="container"><img class="post-hero-img" src="{{ . }}" alt="" /></div>
+  {{ end }}
+
+  <div class="container post-layout">
+    <div class="prose post-prose">{{ .Content }}</div>
+
+    <aside class="post-aside">
+      {{ with .Params.service }}
+      {{ with index (where hugo.Data.services "slug" .) 0 }}
+      <div class="post-aside-card">
+        <div class="service-sidebar-title">Related service</div>
+        <a href="/services/{{ .slug }}/" class="post-related">
+          <span class="mega-icon">{{ partial "icon.html" (dict "name" .icon "size" 18) }}</span>
+          <span>
+            <span class="mega-name">{{ .name }}</span>
+            <span class="mega-desc">{{ .tagline }}</span>
+          </span>
+        </a>
+      </div>
+      {{ end }}
+      {{ end }}
+      <div class="post-aside-card">
+        <div class="service-sidebar-title">Need help with this?</div>
+        <p class="sidebar-cta-text">Talk to one of our engineers. We reply with a clear proposal, priced in SAR.</p>
+        <a href="https://wa.me/{{ .Site.Params.whatsappNumber }}" class="btn btn-primary" style="width:100%;justify-content:center;" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </aside>
+  </div>
+</article>
+
+{{ $more := first 3 (where (where .Site.RegularPages "Section" "blog") "Permalink" "ne" .Permalink).ByDate.Reverse }}
+{{ with $more }}
+<section class="section-v2 section-v2--tint">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">Keep reading</div>
+      <h2 class="section-title">More from the blog</h2>
+    </div>
+    <div class="post-grid">
+      {{ range . }}{{ partial "blog-card.html" (dict "page" . "featured" false) }}{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<section class="cta-strip band-dark">
+  <div class="container cta-strip-inner">
+    <div class="cta-strip-text">
+      <h2>Ready to sort out your IT?</h2>
+      <p>Tell us what you need. We'll come back with a clear proposal, no jargon, priced in SAR.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-shrink:0;flex-wrap:wrap;">
+      <a href="/contact/" class="btn btn-primary">Get in Touch</a>
+      <a href="/services/" class="btn btn-outline-inv">Our Services</a>
+    </div>
+  </div>
+</section>
+{{ end }}

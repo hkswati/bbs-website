@@ -80,3 +80,21 @@ document.querySelectorAll('[data-tabs]').forEach((root) => {
     });
   });
 });
+
+// Blog: filter cards by area
+const postGrid = document.querySelector('[data-post-grid]');
+if (postGrid) {
+  const chips = document.querySelectorAll('.filter-chip');
+  const empty = document.querySelector('.blog-empty-filter');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    chips.forEach((c) => c.setAttribute('aria-pressed', c === chip));
+    let shown = 0;
+    postGrid.querySelectorAll('.post-card').forEach((card) => {
+      const on = f === 'All' || card.dataset.area === f;
+      card.hidden = !on;
+      if (on) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  }));
+}

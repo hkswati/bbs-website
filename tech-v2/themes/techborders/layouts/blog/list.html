@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{ $posts := .Pages.ByDate.Reverse }}
+
+<section class="page-hero blog-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="section-label">Beyond Borders Technologies</div>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.tagline }}<p class="page-tagline">{{ . }}</p>{{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="blog-body">
+  <div class="container">
+    {{ if $posts }}
+    {{ partial "blog-card.html" (dict "page" (index $posts 0) "featured" true) }}
+
+    {{ if gt (len $posts) 1 }}
+    <div class="blog-toolbar">
+      <h2 class="blog-toolbar-title">Latest articles</h2>
+      <div class="blog-filter" role="group" aria-label="Filter by area">
+        {{ range slice "All" "Infrastructure" "Cybersecurity" "Advisory" }}
+        <button type="button" class="filter-chip" data-filter="{{ . }}" aria-pressed="{{ if eq . "All" }}true{{ else }}false{{ end }}">{{ . }}</button>
+        {{ end }}
+      </div>
+    </div>
+    <div class="post-grid" data-post-grid>
+      {{ range after 1 $posts }}
+      {{ partial "blog-card.html" (dict "page" . "featured" false) }}
+      {{ end }}
+    </div>
+    <p class="blog-empty-filter" hidden>No articles in this area yet.</p>
+    {{ end }}
+
+    {{ else }}
+    <div class="blog-empty">
+      <div class="pillar-icon">{{ partial "icon.html" (dict "name" "lightbulb" "size" 26) }}</div>
+      <h2>First articles coming soon</h2>
+      <p>We're writing practical guides on networks, security and business IT. In the meantime, ask us anything directly.</p>
+      <a href="/contact/" class="btn btn-primary">Talk to an engineer</a>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<section class="cta-strip band-dark">
+  <div class="container cta-strip-inner">
+    <div class="cta-strip-text">
+      <h2>Have a question about your setup?</h2>
+      <p>Tell us what you're dealing with. We'll come back with a clear answer and, if you need it, a proposal in SAR.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-shrink:0;flex-wrap:wrap;">
+      <a href="/contact/" class="btn btn-primary">Get in Touch</a>
+      <a href="/services/" class="btn btn-outline-inv">Our Services</a>
+    </div>
+  </div>
+</section>
+{{ end }}

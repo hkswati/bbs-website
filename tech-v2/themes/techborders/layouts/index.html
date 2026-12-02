@@ -233,6 +233,25 @@
   </div>
 </section>
 
+<!-- ── From the blog (only when posts exist) ────── -->
+{{ $posts := first 3 (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
+{{ with $posts }}
+<section class="section-v2 section-v2--tint">
+  <div class="container">
+    <div class="section-head home-blog-head">
+      <div>
+        <div class="section-label">From the blog</div>
+        <h2 class="section-title">Practical guides from our engineers</h2>
+      </div>
+      <a href="/blog/" class="text-link">All articles {{ $arrow }}</a>
+    </div>
+    <div class="post-grid">
+      {{ range . }}{{ partial "blog-card.html" (dict "page" . "featured" false) }}{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
 <!-- ── Final CTA ─────────────────────────────────── -->
 <section class="final-cta band-dark">
   <div class="final-cta-grid" aria-hidden="true"></div>

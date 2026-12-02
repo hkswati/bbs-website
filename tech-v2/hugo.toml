@@ -4,6 +4,7 @@ title = "Beyond Borders Technologies | IT & Cybersecurity Services"
 theme = "techborders"
 enableRobotsTXT = true
 summaryLength = 30
+disableKinds = ["taxonomy", "term"]
 
 [params]
   tagline = "Practical IT. No jargon."
