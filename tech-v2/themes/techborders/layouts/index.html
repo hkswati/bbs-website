@@ -1,237 +1,247 @@
 {{ define "main" }}
+{{ $services := hugo.Data.services }}
+{{ $arrow := `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>` | safeHTML }}
 
 <!-- ── Hero ────────────────────────────────────────── -->
-<section class="hero">
+<section class="hero hero-v2">
   <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-inner">
     <div class="hero-content">
       <div class="hero-eyebrow">
-        <span class="pill pill--cyber">Riyadh · KSA · Arabic & English</span>
+        <span class="pill pill--cyber">IT &amp; Cybersecurity · Riyadh, KSA</span>
       </div>
       <h1 class="hero-title">
-        IT that works.<br>
-        Support you can&nbsp;<em>rely on.</em>
+        Build, run and protect<br>
+        your business&nbsp;<em>IT.</em>
       </h1>
-      <p class="hero-sub" id="hero-typed">
-        Practical IT services for small and medium businesses in Saudi Arabia — networking, security, telephony, automation, and more. One team, one call.
+      <p class="hero-sub">
+        More tools don't make a business secure. <strong>Getting the basics right does.</strong>
+        One team for your network, servers, phones, cameras and security, sized for businesses without a full-time IT department.
       </p>
       <div class="hero-actions">
-        <a href="/services/" class="btn btn-primary">Explore Services</a>
-        <a href="/contact/" class="btn btn-outline">Talk to Us</a>
+        <a href="/contact/" class="btn btn-primary">Book a free consultation</a>
+        <a href="/services/" class="btn btn-outline">Explore services</a>
       </div>
     </div>
 
     <div class="hero-visual">
-      <div class="hero-card">
+      <div class="hero-contact-card">
         <div class="hero-card-title">
           <span class="status-dot"></span>
-          What We Handle
+          Talk to an engineer
         </div>
-        <ul class="hero-stat-list">
-          <li class="hero-stat">
-            <span class="hero-stat-label">Server setup & administration</span>
-            <span class="hero-stat-val">✓</span>
-          </li>
-          <li class="hero-stat">
-            <span class="hero-stat-label">Networking & switches</span>
-            <span class="hero-stat-val">✓</span>
-          </li>
-          <li class="hero-stat">
-            <span class="hero-stat-label">IP phones & fiber</span>
-            <span class="hero-stat-val">✓</span>
-          </li>
-          <li class="hero-stat">
-            <span class="hero-stat-label">CCTV & access control</span>
-            <span class="hero-stat-val">✓</span>
-          </li>
-          <li class="hero-stat">
-            <span class="hero-stat-label">Office software & email</span>
-            <span class="hero-stat-val">✓</span>
-          </li>
-          <li class="hero-stat">
-            <span class="hero-stat-label">Security & firewalls</span>
-            <span class="hero-stat-val">✓</span>
-          </li>
-          <li class="hero-stat">
-            <span class="hero-stat-label">PLC & building automation</span>
-            <span class="hero-stat-val">✓</span>
-          </li>
-          <li class="hero-stat">
-            <span class="hero-stat-label">Smart home & office</span>
-            <span class="hero-stat-val">✓</span>
-          </li>
+        <p class="hcc-lead">Tell us about your setup and what isn't working. We reply with a clear proposal, priced in SAR.</p>
+        <a href="https://wa.me/{{ .Site.Params.whatsappNumber }}" class="btn btn-primary hcc-btn" target="_blank" rel="noopener">
+          {{ partial "icon.html" (dict "name" "message-circle" "size" 18) }}
+          Message us on WhatsApp
+        </a>
+        <div class="hcc-alt">
+          <a href="tel:{{ .Site.Params.phone }}">{{ partial "icon.html" (dict "name" "phone" "size" 16) }}<span>{{ .Site.Params.phone }}</span></a>
+          <a href="mailto:{{ .Site.Params.contactEmail }}">{{ partial "icon.html" (dict "name" "mail" "size" 16) }}<span>{{ .Site.Params.contactEmail }}</span></a>
+        </div>
+        <ul class="hcc-points">
+          <li>Proposal within 24 hours</li>
+          <li>Arabic &amp; English</li>
+          <li>On-site &amp; remote</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── Stats strip ───────────────────────────────── -->
-<section class="trust-strip">
-  <div class="container trust-strip-inner">
-    <div class="trust-stat">
-      <div class="trust-stat-num">21</div>
-      <div class="trust-stat-label">Services Offered</div>
-    </div>
-    <div class="trust-divider"></div>
-    <div class="trust-stat">
-      <div class="trust-stat-num">SME</div>
-      <div class="trust-stat-label">Focused</div>
-    </div>
-    <div class="trust-divider"></div>
-    <div class="trust-stat">
-      <div class="trust-stat-num">AR/EN</div>
-      <div class="trust-stat-label">Bilingual Support</div>
-    </div>
-    <div class="trust-divider"></div>
-    <div class="trust-stat">
-      <div class="trust-stat-num">KSA</div>
-      <div class="trust-stat-label">Based Team</div>
-    </div>
-    <div class="trust-divider"></div>
-    <div class="trust-stat">
-      <div class="trust-stat-num">On-site</div>
-      <div class="trust-stat-label">& Remote Support</div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Services ─────────────────────────────────── -->
-<section class="services-section">
+<!-- ── Fact strip ────────────────────────────────── -->
+<section class="fact-strip">
   <div class="container">
-    <div class="services-header">
-      <div class="section-label">What We Do</div>
-      <h2 class="section-title">Everything your business<br>needs from IT.</h2>
-      <p class="section-sub">Infrastructure, cybersecurity, and advisory — practical services sized for businesses that don't need a full-time IT department.</p>
+    <p class="fact-strip-title">Built for small and medium businesses across Saudi Arabia</p>
+    <ul class="fact-strip-list">
+      <li><span class="mono">{{ len $services }}</span> services, one team</li>
+      <li><span class="mono">AR/EN</span> documentation</li>
+      <li><span class="mono">SAR</span> clear pricing</li>
+      <li><span class="mono">KSA</span> based engineers</li>
+      <li><span class="mono">24h</span> proposal turnaround</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── Pillars ───────────────────────────────────── -->
+<section class="section-v2">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div class="section-label">One partner</div>
+      <h2 class="section-title">Everything your business needs from IT.</h2>
+      <p class="section-sub">Infrastructure, cybersecurity and advisory from one team, so nothing falls between vendors.</p>
+      <a href="/services/" class="text-link">Explore all services {{ $arrow }}</a>
     </div>
 
-    <div class="category-grid">
-      <a href="/services/#infrastructure" class="category-card">
-        <div class="category-icon">{{ partial "icon.html" (dict "name" "server" "size" 28) }}</div>
-        <div class="category-num mono">01</div>
-        <div class="category-name">Infrastructure</div>
-        <div class="category-desc">Networking, switches, fiber, telephony, servers, CCTV, smart automation, and productivity software — the foundation of a working operation.</div>
-        <ul class="category-services">
-          <li>Networking, Switches & Wi-Fi</li>
-          <li>IP Telephony & VoIP</li>
-          <li>Fiber Splicing & Commissioning</li>
-          <li>CCTV & Fingerprint Access</li>
-          <li>Microsoft 365 & Productivity</li>
-          <li>PLC & IoT Commissioning</li>
-          <li>Telecom Infrastructure & DWDM</li>
-          <li>Data Centre Build-Out</li>
-          <li>Home & Office Automation</li>
-        </ul>
-        <div class="category-link">View all <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="pillar-grid">
+      {{ range $p := slice
+        (dict "cat" "Infrastructure" "icon" "server" "anchor" "infrastructure" "desc" "Networks, servers, phones, fiber, CCTV and automation: the foundation your operation runs on.")
+        (dict "cat" "Cybersecurity" "icon" "shield-check" "anchor" "cybersecurity" "desc" "Firewalls, email and DNS protection, monitoring and staff awareness: practical security for real businesses.")
+        (dict "cat" "Advisory" "icon" "lightbulb" "anchor" "advisory" "desc" "IT guidance, websites and apps: digital work and advice without the enterprise overhead.")
+      }}
+      <a href="/services/#{{ $p.anchor }}" class="pillar-card">
+        <div class="pillar-icon">{{ partial "icon.html" (dict "name" $p.icon "size" 26) }}</div>
+        <div class="pillar-name">{{ $p.cat }}</div>
+        <p class="pillar-desc">{{ $p.desc }}</p>
+        <div class="pillar-meta mono">{{ len (where $services "category" $p.cat) }} services</div>
+        <span class="text-link">Learn more {{ $arrow }}</span>
       </a>
-
-      <a href="/services/#cybersecurity" class="category-card category-card--cyber">
-        <div class="category-icon">{{ partial "icon.html" (dict "name" "shield-check" "size" 28) }}</div>
-        <div class="category-num mono">02</div>
-        <div class="category-name">Cybersecurity</div>
-        <div class="category-desc">Firewalls, email security, monitoring, phishing awareness, DNS filtering, and credential breach monitoring — practical security for real businesses.</div>
-        <ul class="category-services">
-          <li>Firewall & Network Security</li>
-          <li>Email Security & Hardening</li>
-          <li>SIEM & Threat Detection</li>
-          <li>Phishing Simulation</li>
-          <li>DNS Security</li>
-          <li>OT / IoT & Wireless Security</li>
-        </ul>
-        <div class="category-link">View all <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </a>
-
-      <a href="/services/#advisory" class="category-card">
-        <div class="category-icon">{{ partial "icon.html" (dict "name" "briefcase" "size" 28) }}</div>
-        <div class="category-num mono">03</div>
-        <div class="category-name">Digital & Advisory</div>
-        <div class="category-desc">Web and app development, IT guidance, and OT / IoT security — digital presence and practical advice without the enterprise overhead.</div>
-        <ul class="category-services">
-          <li>IT Advisory</li>
-          <li>Web Development</li>
-          <li>App Development & Deployment</li>
-        </ul>
-        <div class="category-link">View all <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </a>
+      {{ end }}
     </div>
   </div>
 </section>
 
-<!-- ── Why us / How it works ─────────────────────── -->
-<section class="feature-section">
-  <div class="container feature-inner">
+<!-- ── Services by area (tabs) ───────────────────── -->
+<section class="section-v2 section-v2--tint">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">Services</div>
+      <h2 class="section-title">Explore by area</h2>
+    </div>
+
+    <div class="tabs" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="Service areas">
+        {{ range $i, $cat := slice "Infrastructure" "Cybersecurity" "Advisory" }}
+        <button class="tab-btn" role="tab" id="tab-{{ urlize $cat }}" aria-controls="panel-{{ urlize $cat }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" {{ if ne $i 0 }}tabindex="-1"{{ end }}>{{ $cat }}</button>
+        {{ end }}
+      </div>
+      {{ range $i, $cat := slice "Infrastructure" "Cybersecurity" "Advisory" }}
+      <div class="tab-panel" role="tabpanel" id="panel-{{ urlize $cat }}" aria-labelledby="tab-{{ urlize $cat }}" {{ if ne $i 0 }}hidden{{ end }}>
+        <div class="svc-grid">
+          {{ range where $services "category" $cat }}
+          <a href="/services/{{ .slug }}/" class="svc-tile">
+            <div class="svc-tile-icon">{{ partial "icon.html" (dict "name" .icon "size" 20) }}</div>
+            <div>
+              <div class="svc-tile-name">{{ .name }}</div>
+              <div class="svc-tile-tag">{{ .tagline }}</div>
+            </div>
+          </a>
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- ── Mid CTA band ──────────────────────────────── -->
+<section class="cta-band band-dark">
+  <div class="container cta-band-inner">
     <div>
-      <div class="section-label">Our Approach</div>
-      <h2 class="section-title">Practical IT.<br>No jargon.</h2>
-      <p class="section-sub">We focus on what your business actually needs — reliable infrastructure, sensible security, and support that responds when something breaks.</p>
-      <div class="feature-list">
-        <div class="feature-item">
-          <div class="feature-dot"></div>
-          <div>
-            <div class="feature-item-title">One team across all services</div>
-            <div class="feature-item-desc">Networking, security, phones, CCTV, automation — the same team handles it all. No handoffs between vendors.</div>
-          </div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-dot"></div>
-          <div>
-            <div class="feature-item-title">On-site and remote support</div>
-            <div class="feature-item-desc">We come to you when needed and resolve remotely when possible — across Riyadh and the wider KSA.</div>
-          </div>
-        </div>
-        <div class="feature-item">
-          <div class="feature-dot"></div>
-          <div>
-            <div class="feature-item-title">Arabic and English throughout</div>
-            <div class="feature-item-desc">Documentation, reporting, and communication delivered in Arabic and English — whichever works best for your team.</div>
-          </div>
-        </div>
-      </div>
+      <div class="section-label">Not sure where to start?</div>
+      <h2>Talk to an engineer about your setup</h2>
+    </div>
+    <div class="cta-band-actions">
+      <a href="/contact/" class="btn btn-primary">Get in touch</a>
+      <a href="https://wa.me/{{ .Site.Params.whatsappNumber }}" class="btn btn-outline-inv" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── How we work ───────────────────────────────── -->
+<section class="section-v2">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div class="section-label">How we work</div>
+      <h2 class="section-title">From first call to ongoing support</h2>
+    </div>
+    <ol class="flow">
+      <li class="flow-step">
+        <div class="flow-num mono">01</div>
+        <div class="flow-title">Tell us what you need</div>
+        <p class="flow-desc">Reach out on WhatsApp or email with a description of your setup and what isn't working.</p>
+      </li>
+      <li class="flow-step">
+        <div class="flow-num mono">02</div>
+        <div class="flow-title">Proposal within 24 hours</div>
+        <p class="flow-desc">Clear scope, timeline and SAR pricing, including hardware and what we handle from our side.</p>
+      </li>
+      <li class="flow-step">
+        <div class="flow-num mono">03</div>
+        <div class="flow-title">Deployment &amp; handover</div>
+        <p class="flow-desc">Our engineers set up, configure and walk your staff through it, documented in Arabic and English.</p>
+      </li>
+      <li class="flow-step">
+        <div class="flow-num mono">04</div>
+        <div class="flow-title">Ongoing support</div>
+        <p class="flow-desc">We stay available for questions, changes and issues after delivery. No disappearing after the invoice.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── Security focus (tabs) ─────────────────────── -->
+<section class="section-v2 band-dark sec-focus">
+  <div class="container sec-focus-inner">
+    <div class="sec-focus-intro">
+      <div class="section-label">Cybersecurity</div>
+      <h2 class="section-title">Practical security for real businesses</h2>
+      <p class="section-sub">Most incidents start with the basics: an exposed service, a convincing email, a weak password. We cover those layers first.</p>
     </div>
 
-    <div class="process-steps">
-      <div class="process-step">
-        <div class="step-num mono">01</div>
-        <div>
-          <div class="step-title">Tell us what you need</div>
-          <div class="step-desc">Reach out via WhatsApp or email with a description of your setup and what isn't working. No forms, no waiting.</div>
-        </div>
+    <div class="tabs sec-tabs" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="Security layers">
+        {{ $layers := slice
+          (dict "id" "edge" "label" "Protect the edge" "icon" "shield" "slug" "firewall-network-security" "text" "Firewalls, VPN and network segmentation configured and maintained, so only the traffic you expect gets in.")
+          (dict "id" "email" "label" "Secure email" "icon" "mail" "slug" "email-security" "text" "SPF, DKIM and DMARC set up properly, with filtering that stops spoofing and phishing before it reaches inboxes.")
+          (dict "id" "detect" "label" "Detect & respond" "icon" "activity" "slug" "siem-threat-detection" "text" "Central logging and alerting across your systems, so suspicious activity is seen and acted on early.")
+          (dict "id" "people" "label" "Train your people" "icon" "alert-triangle" "slug" "phishing-simulation" "text" "Realistic phishing simulations and short awareness sessions that help staff spot and report attacks.")
+        }}
+        {{ range $i, $l := $layers }}
+        <button class="tab-btn" role="tab" id="tab-{{ $l.id }}" aria-controls="panel-{{ $l.id }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" {{ if ne $i 0 }}tabindex="-1"{{ end }}>
+          {{ partial "icon.html" (dict "name" $l.icon "size" 18) }}{{ $l.label }}
+        </button>
+        {{ end }}
       </div>
-      <div class="process-step">
-        <div class="step-num mono">02</div>
-        <div>
-          <div class="step-title">Proposal within 24 hours</div>
-          <div class="step-desc">Clear scope, timeline, and SAR pricing — including hardware requirements and what we'll handle from our side.</div>
-        </div>
+      {{ range $i, $l := $layers }}
+      <div class="tab-panel sec-panel" role="tabpanel" id="panel-{{ $l.id }}" aria-labelledby="tab-{{ $l.id }}" {{ if ne $i 0 }}hidden{{ end }}>
+        <div class="sec-panel-icon">{{ partial "icon.html" (dict "name" $l.icon "size" 28) }}</div>
+        <h3>{{ $l.label }}</h3>
+        <p>{{ $l.text }}</p>
+        <a href="/services/{{ $l.slug }}/" class="text-link">Learn more {{ $arrow }}</a>
       </div>
-      <div class="process-step">
-        <div class="step-num mono">03</div>
-        <div>
-          <div class="step-title">Deployment & handover</div>
-          <div class="step-desc">Our engineers handle setup, configuration, and staff walkthroughs. Everything documented in Arabic and English.</div>
-        </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- ── Why us trio ───────────────────────────────── -->
+<section class="section-v2">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div class="section-label">Why Beyond Borders</div>
+      <h2 class="section-title">What you can count on</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-col">
+        <div class="why-label mono">Speed</div>
+        <div class="why-num">24h</div>
+        <p>A clear written proposal within a day of hearing about your setup.</p>
       </div>
-      <div class="process-step">
-        <div class="step-num mono">04</div>
-        <div>
-          <div class="step-title">Ongoing support</div>
-          <div class="step-desc">We stay available for questions, changes, and issues after delivery. No disappearing after the invoice.</div>
-        </div>
+      <div class="why-col">
+        <div class="why-label mono">Clarity</div>
+        <div class="why-num">SAR</div>
+        <p>Scoped, itemised pricing in riyals: hardware, labour and what's included.</p>
+      </div>
+      <div class="why-col">
+        <div class="why-label mono">Simplicity</div>
+        <div class="why-num">1 team</div>
+        <p>The same engineers across networking, security, phones and cameras. No handoffs.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── CTA ───────────────────────────────────────── -->
-<section class="cta-strip band-dark">
-  <div class="container cta-strip-inner">
-    <div class="cta-strip-text">
-      <h2>Ready to sort out your IT?</h2>
-      <p>Tell us what you need — we'll come back with a clear proposal, no jargon, priced in SAR.</p>
-    </div>
-    <div style="display:flex;gap:12px;flex-shrink:0;flex-wrap:wrap;">
-      <a href="/contact/" class="btn btn-primary">Get in Touch</a>
-      <a href="/services/" class="btn btn-outline-inv">Our Services</a>
+<!-- ── Final CTA ─────────────────────────────────── -->
+<section class="final-cta band-dark">
+  <div class="final-cta-grid" aria-hidden="true"></div>
+  <div class="container final-cta-inner">
+    <h2>Ready to sort out your IT?</h2>
+    <p>Tell us what you need. We'll come back with a clear proposal, no jargon, priced in SAR.</p>
+    <div class="final-cta-actions">
+      <a href="/contact/" class="btn btn-primary">Book a free consultation</a>
+      <a href="/plans/" class="btn btn-outline-inv">See managed plans</a>
     </div>
   </div>
 </section>
