@@ -1,0 +1,40 @@
+# Services mega-menu (Wiz-style): titled columns, each item = icon + name + short line.
+# Items reference services.yaml by slug; `desc` is a short menu-only description
+# (the longer `tagline` in services.yaml is still used on service pages and the homepage).
+columns:
+  - groups:
+      - title: Network & Connectivity
+        items:
+          - { slug: networking-infrastructure, desc: "LAN, Wi-Fi and multi-site links" }
+          - { slug: ip-telephony, desc: "Office phone systems and PBX" }
+          - { slug: fiber-splicing, desc: "Splice, test and commission fiber" }
+          - { slug: telecom-infrastructure, desc: "DWDM and carrier-grade switching" }
+          - { slug: data-centre-services, desc: "Racks, cabling and server rooms" }
+  - groups:
+      - title: Systems & Workplace
+        items:
+          - { slug: system-administration, desc: "Servers, Active Directory, helpdesk" }
+          - { slug: cloud-services, desc: "Migration, hosting and recovery" }
+          - { slug: ms-office-productivity, desc: "Microsoft 365, Workspace, email" }
+          - { slug: endpoint-mdm, desc: "Manage and secure every device" }
+          - { slug: it-asset-management, desc: "Track hardware and licences" }
+  - groups:
+      - title: Cybersecurity
+        items:
+          - { slug: firewall-network-security, desc: "Control what gets in and out" }
+          - { slug: email-security, desc: "Stop spoofing and phishing" }
+          - { slug: dns-security, desc: "Block malicious domains" }
+          - { slug: siem-threat-detection, desc: "Detect threats early" }
+          - { slug: phishing-simulation, desc: "Train staff to spot attacks" }
+          - { slug: ot-iot-security, desc: "Secure devices and wireless" }
+  - groups:
+      - title: Physical & Automation
+        items:
+          - { slug: cctv-physical-security, desc: "Cameras and access control" }
+          - { slug: building-automation-plc, desc: "PLC and IoT commissioning" }
+          - { slug: smart-automation, desc: "Lighting, climate and AV" }
+      - title: Advisory & Digital
+        items:
+          - { slug: it-advisory, desc: "Practical guidance and planning" }
+          - { slug: web-development, desc: "Bilingual business websites" }
+          - { slug: app-development, desc: "Build and deploy web and mobile apps" }

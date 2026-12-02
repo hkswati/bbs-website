@@ -33,25 +33,34 @@
         </a>
         <div class="nav-dropdown nav-mega">
           <div class="mega-grid">
-            {{ range $cat := slice "Infrastructure" "Cybersecurity" "Advisory" }}
+            {{ range hugo.Data.menu.columns }}
             <div class="mega-col">
-              <div class="mega-col-title">{{ $cat }}</div>
-              {{ range where hugo.Data.services "category" $cat }}
-              <a href="/services/{{ .slug }}/" class="dropdown-item">
-                <div class="dropdown-icon">{{ partial "icon.html" (dict "name" .icon "size" 16) }}</div>
-                <div>
-                  <div class="dropdown-name">{{ .name }}</div>
-                  {{ if ne $cat "Infrastructure" }}<div class="dropdown-desc">{{ .tagline }}</div>{{ end }}
-                </div>
-              </a>
+              {{ range .groups }}
+              <div class="mega-group">
+                <div class="mega-col-title">{{ .title }}</div>
+                {{ range .items }}
+                {{ $slug := .slug }}{{ $desc := .desc }}
+                {{ with index (where hugo.Data.services "slug" $slug) 0 }}
+                <a href="/services/{{ .slug }}/" class="mega-item">
+                  <span class="mega-icon">{{ partial "icon.html" (dict "name" .icon "size" 18) }}</span>
+                  <span class="mega-text">
+                    <span class="mega-name">{{ .name }}</span>
+                    <span class="mega-desc">{{ $desc }}</span>
+                  </span>
+                </a>
+                {{ end }}
+                {{ end }}
+              </div>
               {{ end }}
             </div>
             {{ end }}
           </div>
           <div class="mega-foot">
-            <span>Not sure which service you need?</span>
-            <a href="/contact/">Talk to an engineer →</a>
+            <span class="mega-foot-tag">Managed plans</span>
+            <span>Ongoing IT support for small and medium businesses, priced in SAR.</span>
+            <a href="/plans/">See plans →</a>
             <a href="/services/" class="mega-foot-all">All services</a>
+            <a href="/contact/">Talk to an engineer →</a>
           </div>
         </div>
       </li>
