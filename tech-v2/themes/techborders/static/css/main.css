@@ -2008,3 +2008,49 @@ a:hover > .text-link svg, .text-link:hover svg { transform: translateX(3px); }
 .theme-red .sec-panel-icon { background: rgba(201,168,76,0.14); color: var(--gold); }
 .theme-red .post-cover { color: var(--gold-light); }
 .theme-red .post-cover-icon { border-color: rgba(201,168,76,0.35); background: rgba(201,168,76,0.1); }
+
+/* ── Red theme: light call-to-action strips with red buttons ── */
+.theme-red .cta-strip,
+.theme-red .cta-band,
+.theme-red .final-cta {
+  --bg:         #FBF1EF;
+  --bg-mid:     #FBF1EF;
+  --surface:    #FFFFFF;
+  --surface-2:  #F2ECEA;
+  --cyber:      #B91C1C;
+  --cyber-dim:  #991B1B;
+  --text:       #3A3335;
+  --text-bright:#1C1113;
+  --text-muted: #6B6064;
+  --border:     rgba(185,28,28,0.12);
+  --border-mid: rgba(28,17,19,0.18);
+  --shadow:     rgba(28,17,19,0.10);
+  --accent-rgb:       185,28,28;
+  --accent-light-rgb: 185,28,28;
+  background: linear-gradient(135deg, #FDF5F3 0%, #F9EAE7 100%);
+  color: var(--text);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.theme-red .cta-strip .btn-primary,
+.theme-red .cta-band .btn-primary,
+.theme-red .final-cta .btn-primary {
+  background: var(--cyber); border-color: var(--cyber); color: #FFFFFF;
+}
+.theme-red .cta-strip .btn-primary:hover,
+.theme-red .cta-band .btn-primary:hover,
+.theme-red .final-cta .btn-primary:hover {
+  background: var(--cyber-dim); border-color: var(--cyber-dim);
+  box-shadow: 0 8px 24px rgba(185,28,28,0.25);
+}
+.theme-red .cta-strip .btn-outline-inv,
+.theme-red .cta-band .btn-outline-inv,
+.theme-red .final-cta .btn-outline-inv {
+  color: var(--cyber); border-color: rgba(185,28,28,0.45); background: #FFFFFF;
+}
+.theme-red .cta-strip .btn-outline-inv:hover,
+.theme-red .cta-band .btn-outline-inv:hover,
+.theme-red .final-cta .btn-outline-inv:hover {
+  border-color: var(--cyber); background: var(--cyber); color: #FFFFFF;
+}
+.theme-red .cta-band .section-label { color: var(--gold-dim); }
