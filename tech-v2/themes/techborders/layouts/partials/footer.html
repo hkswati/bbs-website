@@ -5,37 +5,37 @@
         <div class="nav-logo-mark">BB</div>
         <span class="logo-text">Beyond Borders Technologies</span>
       </a>
-      <p class="footer-tagline">Enterprise-grade IT and cybersecurity for Saudi businesses — open-source first, compliance ready.</p>
+      <p class="footer-tagline">Practical IT and cybersecurity for small and medium businesses in Saudi Arabia.</p>
       <div class="footer-compliance">
         <span class="compliance-badge">Riyadh, KSA</span>
         <span class="compliance-badge">AR / EN</span>
       </div>
+      <div class="footer-contact">
+        <a href="https://wa.me/{{ .Site.Params.whatsappNumber }}" target="_blank" rel="noopener">WhatsApp Us</a>
+        <a href="tel:{{ .Site.Params.phone }}">{{ .Site.Params.phone }}</a>
+        <a href="mailto:{{ .Site.Params.contactEmail }}">{{ .Site.Params.contactEmail }}</a>
+      </div>
     </div>
 
-    <div class="footer-links">
+    <div class="footer-links footer-links--4">
+      {{ range $cat := slice "Infrastructure" "Cybersecurity" "Advisory" }}
       <div class="footer-col">
-        <div class="footer-col-title">Services</div>
+        <div class="footer-col-title">{{ $cat }}</div>
         <ul>
-          {{ range hugo.Data.services }}
+          {{ range where hugo.Data.services "category" $cat }}
           <li><a href="/services/{{ .slug }}/">{{ .name }}</a></li>
           {{ end }}
         </ul>
       </div>
+      {{ end }}
       <div class="footer-col">
         <div class="footer-col-title">Company</div>
         <ul>
+          <li><a href="/services/">All Services</a></li>
           <li><a href="/plans/">Managed Plans</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="{{ .Site.Params.mainSiteURL }}">Beyond Borders Main Site</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-title">Get in Touch</div>
-        <ul>
-          <li><a href="mailto:{{ .Site.Params.contactEmail }}">{{ .Site.Params.contactEmail }}</a></li>
-          <li><a href="tel:{{ .Site.Params.phone }}">{{ .Site.Params.phone }}</a></li>
-          <li><a href="https://wa.me/{{ .Site.Params.whatsappNumber }}" target="_blank" rel="noopener">WhatsApp Us</a></li>
         </ul>
       </div>
     </div>

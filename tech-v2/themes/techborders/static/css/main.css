@@ -1503,3 +1503,17 @@ ul { list-style: none; }
   .mega-col-title { padding: 6px 12px; }
   .mega-foot { display: none; }
 }
+
+/* ── Footer v2 ─────────────────────────────────────── */
+.footer-top { grid-template-columns: 1fr 3fr; gap: 64px; }
+.footer-links--4 { grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 28px; }
+.footer-col ul li a { font-size: 13px; }
+.footer-contact { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; font-size: 14px; }
+.footer-contact a { color: var(--text); }
+.footer-contact a:hover { color: var(--cyber); }
+@media (max-width: 1024px) {
+  .footer-links--4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 680px) {
+  .footer-links--4 { grid-template-columns: 1fr; }
+}
