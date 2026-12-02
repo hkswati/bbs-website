@@ -51,7 +51,7 @@ const header = document.querySelector('.site-header');
 if (header) {
   window.addEventListener('scroll', () => {
     header.style.boxShadow = window.scrollY > 8
-      ? '0 2px 20px rgba(0,0,0,0.4)'
+      ? '0 2px 20px rgba(11,27,51,0.08)'
       : '';
   }, { passive: true });
 }
