@@ -1965,3 +1965,46 @@ a:hover > .text-link svg, .text-link:hover svg { transform: translateX(3px); }
   --accent-rgb: 248,113,113;
 }
 .theme-red .hero-glow { background: radial-gradient(closest-side, rgba(153,27,27,0.10), transparent 70%); }
+
+/* ── Red theme: gold logo/icons and gold details against red ── */
+.theme-red .mega-icon,
+.theme-red .svc-tile-icon,
+.theme-red .pillar-icon,
+.theme-red .dropdown-icon,
+.theme-red .service-icon,
+.theme-red .category-icon,
+.theme-red .contact-detail-icon,
+.theme-red .whatsapp-icon-wrap {
+  background: rgba(156,122,34,0.12);
+  color: var(--gold);
+}
+.theme-red .mega-item:hover .mega-icon { background: var(--gold-light); color: var(--navy); }
+.theme-red .mega-item:hover .mega-name,
+.theme-red .post-related:hover .mega-name { color: var(--cyber); }
+.theme-red .hcc-alt a svg,
+.theme-red .sidebar-service-link:hover .sidebar-service-icon { color: var(--gold); }
+.theme-red .hcc-points li::before,
+.theme-red .plan-features li::before { color: var(--gold); }
+
+/* Gold eyebrows and column headings set off the red buttons and links */
+.theme-red .section-label,
+.theme-red .mega-col-title,
+.theme-red .hero-card-title,
+.theme-red .service-category-label .mono,
+.theme-red .belief-card-num,
+.theme-red .step-num { color: var(--gold-dim); }
+.theme-red .band-dark .section-label,
+.theme-red .band-dark .footer-col-title { color: var(--gold); }
+.theme-red .pill--cyber { color: var(--gold-dim); border-color: rgba(156,122,34,0.4); }
+
+/* Process numbers and stat figures: gold rings, red-to-gold figures */
+.theme-red .flow-num { border-color: var(--gold); color: var(--gold-dim); }
+.theme-red .flow::before { background: linear-gradient(90deg, var(--cyber), var(--gold-light)); }
+.theme-red .why-num { background: linear-gradient(135deg, var(--cyber), var(--gold)); -webkit-background-clip: text; background-clip: text; }
+.theme-red .tab-btn[aria-selected="true"] { box-shadow: inset 0 -2px 0 var(--gold-light), 0 1px 3px var(--shadow); }
+.theme-red .filter-chip[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--gold-light); }
+
+/* Dark sections: gold icons on burgundy */
+.theme-red .sec-panel-icon { background: rgba(201,168,76,0.14); color: var(--gold); }
+.theme-red .post-cover { color: var(--gold-light); }
+.theme-red .post-cover-icon { border-color: rgba(201,168,76,0.35); background: rgba(201,168,76,0.1); }

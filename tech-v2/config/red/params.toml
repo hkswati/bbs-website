@@ -1,0 +1,2 @@
+# Deep red theme preview: ./hugo server -s tech-v2 -e red -p 1412
+colorTheme = "red"
