@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-tech.png" />
-<link rel="apple-touch-icon" href="/images/apple-touch-icon-tech.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-tech{{ if eq site.Params.colorTheme "red" }}-red{{ end }}.png" />
+<link rel="apple-touch-icon" href="/images/apple-touch-icon-tech{{ if eq site.Params.colorTheme "red" }}-red{{ end }}.png" />
 <link rel="stylesheet" href="/css/main.css" />
 {{ with .Site.GetPage "/blog" }}<link rel="alternate" type="application/rss+xml" title="Beyond Borders Technologies Blog" href="{{ with .OutputFormats.Get "rss" }}{{ .RelPermalink }}{{ end }}" />{{ end }}
